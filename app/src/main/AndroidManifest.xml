@@ -19,6 +19,14 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.album.AlbumActivity"
+            android:label="Album" />
+
+        <activity android:name=".ui.album.PhotoViewerActivity"
+            android:label="Photo Viewer" />
+
     </application>
 
 </manifest>

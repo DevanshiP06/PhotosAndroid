@@ -38,12 +38,20 @@ public class HomeActivity extends AppCompatActivity {
 
         albums = Storage.loadAlbums(this);
 
-        albumAdapter = new AlbumAdapter(albums, album -> {
-            // Open album activity
-            Intent intent = new Intent(HomeActivity.this, AlbumActivity.class);
-            intent.putExtra("albumName", album.getName());
-            startActivity(intent);
+        albumAdapter = new AlbumAdapter(albums, new AlbumAdapter.OnAlbumClickListener() {
+            @Override
+            public void onAlbumClick(Album album) {
+                Intent intent = new Intent(HomeActivity.this, AlbumActivity.class);
+                intent.putExtra("albumName", album.getName());
+                startActivity(intent);
+            }
+
+            @Override
+            public void onAlbumLongClick(Album album, int position) {
+                showAlbumOptionsDialog(album, position);
+            }
         });
+
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(albumAdapter);
@@ -80,6 +88,70 @@ public class HomeActivity extends AppCompatActivity {
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    private void showAlbumOptionsDialog(Album album, int position) {
+        String[] options = {"Rename", "Delete"};
+        new AlertDialog.Builder(this)
+                .setTitle(album.getName())
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        showRenameAlbumDialog(album, position);
+                    } else if (which == 1) {
+                        confirmDeleteAlbum(album, position);
+                    }
+                })
+                .show();
+    }
+
+    private void showRenameAlbumDialog(Album album, int position) {
+        EditText edt = new EditText(this);
+        edt.setText(album.getName());
+
+        new AlertDialog.Builder(this)
+                .setTitle("Rename Album")
+                .setView(edt)
+                .setPositiveButton("Rename", (dialog, which) -> {
+                    String newName = edt.getText().toString().trim();
+                    if (newName.isEmpty()) {
+                        Toast.makeText(this, "Album name cannot be empty", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    // Check duplicate
+                    for (Album a : albums) {
+                        if (a != album && a.getName().equalsIgnoreCase(newName)) {
+                            Toast.makeText(this, "Album already exists", Toast.LENGTH_SHORT).show();
+                            return;
+                        }
+                    }
+                    album.setName(newName);
+                    //albumAdapter.notifyItemChanged(position);
+                    albumAdapter.notifyDataSetChanged();
+                    Storage.saveAlbums(this, albums);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void confirmDeleteAlbum(Album album, int position) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Album")
+                .setMessage("Are you sure you want to delete " + album.getName() + "?")
+                .setPositiveButton("Delete", (dialog, which) -> {
+                    albums.remove(position);
+                    albumAdapter.notifyItemRemoved(position);
+                    Storage.saveAlbums(this, albums);
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        albums.clear();
+        albums.addAll(Storage.loadAlbums(this));
+        albumAdapter.notifyDataSetChanged();
     }
 
     @Override

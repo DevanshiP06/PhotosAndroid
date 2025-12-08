@@ -17,6 +17,7 @@ public class AlbumAdapter extends RecyclerView.Adapter<AlbumAdapter.AlbumViewHol
 
     public interface OnAlbumClickListener {
         void onAlbumClick(Album album);
+        void onAlbumLongClick(Album album, int position);
     }
 
     private final ArrayList<Album> albums;
@@ -39,8 +40,15 @@ public class AlbumAdapter extends RecyclerView.Adapter<AlbumAdapter.AlbumViewHol
     public void onBindViewHolder(@NonNull AlbumViewHolder holder, int position) {
         Album album = albums.get(position);
         holder.txtAlbumName.setText(album.getName());
+
         holder.itemView.setOnClickListener(v -> listener.onAlbumClick(album));
+
+        holder.itemView.setOnLongClickListener(v -> {
+            listener.onAlbumLongClick(album, position);
+            return true;
+        });
     }
+
 
     @Override
     public int getItemCount() {
