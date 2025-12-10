@@ -18,4 +18,17 @@ public class Tag implements Serializable {
     public String getValue() {
         return value;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (!(obj instanceof Tag)) return false;
+        Tag other = (Tag) obj;
+        return type.equals(other.type) && value.equals(other.value);
+    }
+
+    @Override
+    public int hashCode() {
+        return type.hashCode() + value.hashCode();
+    }
 }

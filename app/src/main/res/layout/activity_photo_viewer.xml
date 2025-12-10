@@ -1,25 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/buttonLayout"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:padding="16dp">
 
+    <!-- Fullscreen Image -->
     <ImageView
         android:id="@+id/imgFullPhoto"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:scaleType="fitCenter"/>
+        android:scaleType="fitCenter"
+        android:contentDescription="Photo"/>
 
-    <LinearLayout
-        android:id="@+id/buttonLayout"
-        android:orientation="horizontal"
-        android:gravity="center"
+    <!-- Tag list -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="16dp"> <!-- extra padding to stay above nav bar -->
+        android:layout_marginTop="8dp">
+
+        <LinearLayout
+            android:id="@+id/tagLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp"
+            android:padding="4dp"/>
+    </ScrollView>
+
+    <!-- Buttons: Prev, Add Tag, Next -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_marginTop="8dp">
 
         <Button
             android:id="@+id/btnPrev"
@@ -28,10 +46,36 @@
             android:text="Previous"/>
 
         <Button
+            android:id="@+id/btnAddTag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add Tag"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"/>
+
+        <Button
             android:id="@+id/btnNext"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Next"
-            android:layout_marginStart="16dp"/>
+            android:text="Next"/>
     </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/moveButtonLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:layout_marginTop="0.5dp"
+        android:layout_marginBottom="16dp">
+
+        <Button
+            android:id="@+id/btnMovePhoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Move Photo" />
+
+    </LinearLayout>
+
+
 </LinearLayout>

@@ -149,8 +149,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        albums.clear();
-        albums.addAll(Storage.loadAlbums(this));
+        // No need to clear and reload; just notify adapter
         albumAdapter.notifyDataSetChanged();
     }
 
@@ -159,4 +158,5 @@ public class HomeActivity extends AppCompatActivity {
         super.onPause();
         Storage.saveAlbums(this, albums);
     }
+
 }

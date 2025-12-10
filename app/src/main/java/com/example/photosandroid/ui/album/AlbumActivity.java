@@ -63,8 +63,9 @@ public class AlbumActivity extends AppCompatActivity {
                 return;
             }
             Intent intent = new Intent(AlbumActivity.this, PhotoViewerActivity.class);
-            intent.putExtra("albumName", album.getName());
+            intent.putExtra("albumIndex", albums.indexOf(album)); // pass index of album in albums list
             intent.putExtra("photoIndex", position);
+            PhotoViewerActivity.currentAlbum = album;
             startActivity(intent);
         });
 
@@ -128,6 +129,7 @@ public class AlbumActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Just refresh the RecyclerView
         photoAdapter.notifyDataSetChanged();
     }
 
@@ -136,4 +138,5 @@ public class AlbumActivity extends AppCompatActivity {
         super.onPause();
         Storage.saveAlbums(this, albums);
     }
+
 }
