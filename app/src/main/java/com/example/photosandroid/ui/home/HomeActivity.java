@@ -26,7 +26,7 @@ public class HomeActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private AlbumAdapter albumAdapter;
     private ArrayList<Album> albums;
-    private Button btnAddAlbum;
+    private Button btnAddAlbum, btnSearch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +35,7 @@ public class HomeActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerViewAlbums);
         btnAddAlbum = findViewById(R.id.btnAddAlbum);
+        btnSearch = findViewById(R.id.btnSearch);
 
         albums = Storage.loadAlbums(this);
 
@@ -57,6 +58,11 @@ public class HomeActivity extends AppCompatActivity {
         recyclerView.setAdapter(albumAdapter);
 
         btnAddAlbum.setOnClickListener(v -> showAddAlbumDialog());
+
+        btnSearch.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, com.example.photosandroid.ui.search.SearchActivity.class);
+            startActivity(intent);
+        });
     }
 
     private void showAddAlbumDialog() {
